@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Números Complexos — Importância, Usos e História</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.min.css">
+<style>
+  :root {
+    --primary: #cc785c;
+    --primary-active: #a9583e;
+    --ink: #141413;
+    --body: #3d3d3a;
+    --muted: #6c6a64;
+    --muted-soft: #8e8b82;
+    --hairline: #e6dfd8;
+    --canvas: #faf9f5;
+    --surface-card: #efe9de;
+    --surface-dark: #181715;
+    --surface-dark-elevated: #252320;
+    --on-dark: #faf9f5;
+    --on-dark-soft: #a09d96;
+    --accent-teal: #5db8a6;
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-code: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  .reveal {
+    font-family: var(--font-body);
+    color: var(--body);
+    background: var(--canvas);
+  }
+  .reveal .slides { text-align: left; }
+  .reveal .slides > section { padding: 40px; }
+  .reveal h1, .reveal h2, .reveal h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: -0.5px;
+  }
+  .reveal h1 {
+    font-size: 64px;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+  }
+  .reveal h2 {
+    font-size: 48px;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+  .reveal h3 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.3px;
+  }
+  .reveal h1 em, .reveal .accent { color: var(--primary); font-style: italic; }
+  .reveal p { font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .reveal .subtitle { font-size: 22px; color: var(--muted); margin-top: 16px; }
+
+  .reveal .spike-mark {
+    display: inline-block;
+    width: 28px; height: 28px;
+    color: var(--ink);
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  /* Slide backgrounds */
+  .slide-canvas { background: var(--canvas) !important; }
+  .slide-soft { background: var(--surface-card) !important; }
+  .slide-dark { background: var(--surface-dark) !important; }
+  .slide-dark h1, .slide-dark h2, .slide-dark h3 { color: var(--on-dark); }
+  .slide-dark p, .slide-dark li { color: var(--on-dark-soft); }
+  .slide-coral { background: var(--primary) !important; }
+  .slide-coral h1, .slide-coral h2, .slide-coral p { color: var(--on-dark); }
+  .slide-coral .accent { color: var(--on-dark); opacity: 0.85; }
+
+  /* Label */
+  .slide-label {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .slide-dark .slide-label { color: var(--primary); }
+
+  /* Formula cards */
+  .formula-row {
+    display: flex; gap: 20px; margin-top: 24px;
+  }
+  .formula-card {
+    flex: 1;
+    background: var(--surface-card);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+  }
+  .formula-card .formula {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+  }
+  .formula-card .label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted-soft);
+    margin-top: 10px;
+  }
+  .slide-dark .formula-card {
+    background: var(--surface-dark-elevated);
+  }
+  .slide-dark .formula-card .formula { color: var(--on-dark); }
+  .slide-dark .formula-card .label { color: var(--on-dark-soft); }
+
+  /* Card grid */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    background: var(--surface-card);
+    border-radius: 10px;
+    padding: 24px;
+  }
+  .card .icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  .card h4 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 15px; line-height: 1.5;
+    color: var(--muted); margin: 0;
+  }
+  .slide-dark .card {
+    background: var(--surface-dark-elevated);
+  }
+  .slide-dark .card h4 { color: var(--on-dark); }
+  .slide-dark .card p { color: var(--on-dark-soft); }
+
+  /* Timeline */
+  .timeline { padding-left: 20px; }
+  .timeline-item {
+    border-left: 2px solid var(--hairline);
+    padding: 0 0 16px 20px;
+    position: relative;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -6px; top: 6px;
+    width: 10px; height: 10px;
+    border-radius: 50%; background: var(--primary);
+  }
+  .timeline-year {
+    font-size: 13px; font-weight: 600;
+    color: var(--primary);
+    font-family: var(--font-display);
+  }
+  .timeline-title {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 500;
+    color: var(--ink);
+  }
+  .timeline-desc { font-size: 15px; color: var(--muted); }
+
+  /* App grid */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--hairline);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .app-item {
+    background: var(--canvas);
+    padding: 20px; text-align: center;
+  }
+  .app-item .app-icon { font-size: 26px; margin-bottom: 6px; }
+  .app-item .app-name {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 500;
+    color: var(--ink);
+  }
+  .app-item .app-desc { font-size: 13px; color: var(--muted); }
+
+  /* Code window */
+  .code-window {
+    background: var(--surface-dark);
+    border-radius: 10px; overflow: hidden;
+    margin-top: 20px;
+  }
+  .code-window-header {
+    background: var(--surface-dark-elevated);
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .code-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .code-dot.red { background: #ff5f56; }
+  .code-dot.yellow { background: #ffbd2e; }
+  .code-dot.green { background: #27c93f; }
+  .code-window-body {
+    padding: 16px 20px;
+    font-family: var(--font-code);
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--on-dark);
+  }
+  .code-window-body .kw { color: #c792ea; }
+  .code-window-body .fn { color: #82aaff; }
+  .code-window-body .str { color: #c3e88d; }
+  .code-window-body .cm { color: #546e7a; font-style: italic; }
+  .code-window-body .num { color: #f78c6c; }
+
+  .reveal ul { font-size: 17px; line-height: 1.7; color: var(--muted); }
+  .reveal li { margin-bottom: 6px; }
+
+  /* Navigaton hint */
+  .nav-hint {
+    font-size: 12px;
+    color: var(--muted-soft);
+    text-align: center;
+    margin-top: 40px;
+    letter-spacing: 1px;
+  }
+
+  .reveal .controls { color: var(--primary); }
+  .reveal .progress { background: var(--hairline); color: var(--primary); }
+
+  @media (max-width: 768px) {
+    .reveal h1 { font-size: 36px; }
+    .reveal h2 { font-size: 28px; }
+    .reveal .slides > section { padding: 20px; }
+    .formula-row { flex-direction: column; }
+    .card-grid { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .app-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1: Title -->
+    <section class="slide-canvas">
+      <span class="spike-mark">
+        <svg width="28" height="28" viewBox="0 0 18 18" fill="none">
+          <path d="M9 0L9.75 6.75L16.5 9L9.75 11.25L9 18L8.25 11.25L1.5 9L8.25 6.75L9 0Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <h1>A beleza dos <em>números complexos</em></h1>
+      <p class="subtitle">Importância, usos e história — uma jornada por uma das ideias mais elegantes da matemática</p>
+      <div style="margin-top: 40px; text-align: center;">
+        <svg viewBox="0 0 400 220" width="400" height="220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;">
+          <rect x="20" y="10" width="360" height="200" rx="8" fill="var(--surface-card)" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="20" y1="110" x2="380" y2="110" stroke="var(--ink)" stroke-width="1.5" opacity="0.4"/>
+          <line x1="200" y1="10" x2="200" y2="210" stroke="var(--ink)" stroke-width="1.5" opacity="0.4"/>
+          <text x="370" y="120" font-family="Inter" font-size="12" fill="var(--ink)" opacity="0.5">Re</text>
+          <text x="204" y="24" font-family="Inter" font-size="12" fill="var(--ink)" opacity="0.5">Im</text>
+          <circle cx="290" cy="60" r="6" fill="var(--primary)"/>
+          <line x1="290" y1="110" x2="290" y2="60" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="200" y1="60" x2="290" y2="60" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="258" y="50" font-family="Inter" font-size="14" fill="var(--primary)" font-weight="500">z = a + bi</text>
+          <path d="M 220 110 A 90 90 0 0 0 290 72" fill="none" stroke="var(--accent-teal)" stroke-width="1.5"/>
+          <text x="230" y="90" font-family="Inter" font-size="12" fill="var(--accent-teal)">θ</text>
+          <circle cx="200" cy="110" r="3" fill="var(--ink)" opacity="0.6"/>
+          <text x="70" y="196" font-family="Cormorant Garamond" font-size="16" fill="var(--ink)" font-style="italic">Plano de Argand-Gauss</text>
+        </svg>
+      </div>
+      <div class="nav-hint">← → navegar &nbsp;·&nbsp; Esc para visão geral</div>
+    </section>
+
+    <!-- SLIDE 2: History overview -->
+    <section class="slide-soft">
+      <p class="slide-label">História</p>
+      <h2>Dos sonhos impossíveis <span class="accent">à realidade</span></h2>
+      <p style="margin-bottom: 20px;">Uma ideia que nasceu considerada impossível, foi tolerada como truque algébrico, e revelou-se essencial.</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">1545</div>
+          <div class="timeline-title">Cardano — <em>Ars Magna</em></div>
+          <div class="timeline-desc">Raízes de negativos em equações cúbicas — "quantidades sofisticadas"</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1572</div>
+          <div class="timeline-title">Bombelli — as regras</div>
+          <div class="timeline-desc">Primeiras regras operacionais para números imaginários</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1748</div>
+          <div class="timeline-title">Euler — <em>i</em> e a identidade</div>
+          <div class="timeline-desc">Notação i = √(–1) e a fórmula e<sup>iπ</sup> + 1 = 0</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1806</div>
+          <div class="timeline-title">Argand — o plano geométrico</div>
+          <div class="timeline-desc">Representação de complexos como pontos no plano</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">1831</div>
+          <div class="timeline-title">Gauss — Teorema Fundamental</div>
+          <div class="timeline-desc">Todo polinômio de grau n tem n raízes em ℂ</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Séc. XX</div>
+          <div class="timeline-title">Mecânica quântica e engenharia</div>
+          <div class="timeline-desc">Função de onda ψ, fasores, Fourier, transformação conforme</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Cardano & Bombelli -->
+    <section class="slide-canvas">
+      <p class="slide-label">História</p>
+      <h2>Cardano & Bombelli <span class="accent">(séc. XVI)</span></h2>
+
+      <div class="formula-row">
+        <div class="formula-card" style="flex:1;">
+          <div class="formula">√(–15)</div>
+          <div class="label">Cardano (1545) — "quantidade sofisticada"</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">
+            Ao resolver x³ = 15x + 4, Cardano deparou-se com √(–15). 
+            Chamou-a de inútil, mas não a descartou.
+          </p>
+        </div>
+        <div class="formula-card" style="flex:1;">
+          <div class="formula">(+i)(+i) = –1</div>
+          <div class="label">Bombelli (1572) — regras operacionais</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:8px;">
+            Bombelli formalizou as operações com números imaginários, 
+            definindo i² = –1 e criando a álgebra dos complexos.
+          </p>
+        </div>
+      </div>
+      <p style="margin-top:20px;font-size:16px;">
+        Bombelli é considerado o <strong>pai dos números complexos</strong> — 
+        foi quem primeiro percebeu que os imaginários eram úteis para 
+        resolver equações cúbicas reais.
+      </p>
+    </section>
+
+    <!-- SLIDE 4: Euler -->
+    <section class="slide-dark">
+      <p class="slide-label">História</p>
+      <h2>Euler <span class="accent" style="color:var(--primary);">(1748)</span></h2>
+      <p>Leonhard Euler unificou a trigonometria e a análise com os números complexos em duas contribuições monumentais:</p>
+      <div class="formula-row">
+        <div class="formula-card">
+          <div class="formula">e<sup>iθ</sup> = cos θ + i sen θ</div>
+          <div class="label">Fórmula de Euler</div>
+          <p style="font-size:14px;color:var(--on-dark-soft);margin-top:8px;">
+            A ponte entre exponenciais e funções trigonométricas
+          </p>
+        </div>
+        <div class="formula-card">
+          <div class="formula">e<sup>iπ</sup> + 1 = 0</div>
+          <div class="label">Identidade de Euler</div>
+          <p style="font-size:14px;color:var(--on-dark-soft);margin-top:8px;">
+            Conecta os 5 números mais importantes: 0, 1, e, π, i
+          </p>
+        </div>
+      </div>
+      <p style="margin-top:16px;font-size:15px;">
+        A identidade de Euler é frequentemente eleita a <strong>equação mais bela da matemática</strong> 
+        por conectar aritmética, álgebra, análise e geometria em uma única linha.
+      </p>
+    </section>
+
+    <!-- SLIDE 5: O que são -->
+    <section class="slide-canvas">
+      <p class="slide-label">Fundamentos</p>
+      <h2>O que são <span class="accent">números complexos?</span></h2>
+      <p style="margin-bottom:20px;">Uma extensão natural dos reais — uma ferramenta para descrever fenômenos que os reais não alcançam.</p>
+      <div class="formula-row">
+        <div class="formula-card">
+          <div class="formula" style="font-size:32px;">z = a + bi</div>
+          <div class="label">Forma algébrica</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:6px;">a, b ∈ ℝ &nbsp;·&nbsp; i² = –1</p>
+        </div>
+        <div class="formula-card">
+          <div class="formula" style="font-size:28px;">z = r · e<sup>iθ</sup></div>
+          <div class="label">Forma polar</div>
+          <p style="font-size:14px;color:var(--muted);margin-top:6px;">r = |z| &nbsp;·&nbsp; θ = arg(z)</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">⊕</div>
+          <h4>Adição</h4>
+          <p>(a+bi)+(c+di) = (a+c)+(b+d)i</p>
+        </div>
+        <div class="card">
+          <div class="icon">⊗</div>
+          <h4>Multiplicação</h4>
+          <p>(a+bi)(c+di) = (ac−bd)+(ad+bc)i</p>
+        </div>
+        <div class="card">
+          <div class="icon">★</div>
+          <h4>Conjugado</h4>
+          <p>z̄ = a−bi &nbsp;·&nbsp; z·z̄ = |z|²</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Importância -->
+    <section class="slide-dark">
+      <p class="slide-label">Importância</p>
+      <h2>Por que são <span class="accent" style="color:var(--primary);">fundamentais?</span></h2>
+      <p style="margin-bottom:20px;">Não são apenas uma abstração — são a linguagem natural para descrever oscilações, rotações e fenômenos quânticos.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="icon">⚛</div>
+          <h4>Completude algébrica</h4>
+          <p>Todo polinômio de grau n tem exatamente n raízes em ℂ — o Teorema Fundamental da Álgebra.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🔄</div>
+          <h4>Rotação simplificada</h4>
+          <p>Multiplicar por i é uma rotação de 90°. e<sup>iθ</sup> descreve qualquer rotação no plano.</p>
+        </div>
+        <div class="card">
+          <div class="icon">〰</div>
+          <h4>Ondas e oscilações</h4>
+          <p>Senos e cossenos combinam-se em exponenciais complexas. Fourier e sinais vivem em ℂ.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Aplicações -->
+    <section class="slide-soft">
+      <p class="slide-label">Aplicações</p>
+      <h2>Onde os complexos <span class="accent">aparecem</span></h2>
+      <p style="margin-bottom:16px;">Dos circuitos elétricos à mecânica quântica, da computação gráfica à relatividade.</p>
+      <div class="app-grid">
+        <div class="app-item">
+          <div class="app-icon">⚡</div>
+          <div class="app-name">Engenharia Elétrica</div>
+          <div class="app-desc">Análise de circuitos AC via fasores</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">📡</div>
+          <div class="app-name">Processamento de Sinais</div>
+          <div class="app-desc">Transformada de Fourier</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">🖥️</div>
+          <div class="app-name">Computação Gráfica</div>
+          <div class="app-desc">Transformações 2D, fractais</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">🌀</div>
+          <div class="app-name">Mecânica Quântica</div>
+          <div class="app-desc">Função de onda ψ complexa</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">✈️</div>
+          <div class="app-name">Aerodinâmica</div>
+          <div class="app-desc">Transformação conforme</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">🎵</div>
+          <div class="app-name">Áudio Digital</div>
+          <div class="app-desc">Análise espectral, MP3</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">🔬</div>
+          <div class="app-name">Ressonância Magnética</div>
+          <div class="app-desc">Reconstrução via k-space</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">📐</div>
+          <div class="app-name">Teoria do Controle</div>
+          <div class="app-desc">Funções no plano-s</div>
+        </div>
+        <div class="app-item">
+          <div class="app-icon">🌐</div>
+          <div class="app-name">Relatividade</div>
+          <div class="app-desc">Métrica de Minkowski</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Fourier na prática -->
+    <section class="slide-canvas">
+      <p class="slide-label">Exemplo</p>
+      <h2>Na prática: <span class="accent">Transformada de Fourier</span></h2>
+      <p>A transformada de Fourier decompõe um sinal em frequências usando exponenciais complexas — cada X(k) é um número complexo que codifica amplitude e fase.</p>
+      <div class="formula-row">
+        <div class="formula-card" style="display:flex;flex-direction:column;justify-content:center;">
+          <div class="formula" style="font-size:24px;">X(k) = Σ x(n) · e<sup>−2πikn/N</sup></div>
+          <div class="label">Transformada Discreta de Fourier</div>
+        </div>
+        <div class="code-window" style="flex:1;margin:0;">
+          <div class="code-window-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span style="margin-left:10px;font-size:12px;color:var(--on-dark-soft);font-family:var(--font-body);">fourier.py</span>
+          </div>
+          <div class="code-window-body">
+            <span class="kw">import</span> cmath, math<br><br>
+            <span class="kw">def</span> <span class="fn">dft</span>(x):<br>
+            &nbsp;&nbsp;N = len(x)<br>
+            &nbsp;&nbsp;X = []<br>
+            &nbsp;&nbsp;<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">range</span>(N):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;s = <span class="num">0j</span><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">for</span> n <span class="kw">in</span> <span class="fn">range</span>(N):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;θ = <span class="num">2</span>πkn/N<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s += x[n]·e<sup>−iθ</sup><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;X.<span class="fn">append</span>(s)<br>
+            &nbsp;&nbsp;<span class="kw">return</span> X
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Fórmulas essenciais -->
+    <section class="slide-dark">
+      <p class="slide-label">Fórmulas</p>
+      <h2>A beleza em <span class="accent" style="color:var(--primary);">equações</span></h2>
+      <div class="formula-row">
+        <div class="formula-card">
+          <div class="formula" style="font-size:32px;">e<sup>iπ</sup> + 1 = 0</div>
+          <div class="label">Identidade de Euler</div>
+        </div>
+        <div class="formula-card">
+          <div class="formula" style="font-size:26px;">e<sup>iθ</sup> = cos θ + i sen θ</div>
+          <div class="label">Fórmula de Euler</div>
+        </div>
+      </div>
+      <div class="card-grid" style="margin-top:16px;">
+        <div class="card">
+          <div class="formula" style="font-family:var(--font-display);font-size:24px;font-style:italic;color:var(--on-dark);">|z₁z₂| = |z₁||z₂|</div>
+          <p style="margin-top:6px;">Multiplicação de módulos</p>
+        </div>
+        <div class="card">
+          <div class="formula" style="font-family:var(--font-display);font-size:24px;font-style:italic;color:var(--on-dark);">z·z̄ = |z|²</div>
+          <p style="margin-top:6px;">Conjugado × módulo</p>
+        </div>
+        <div class="card">
+          <div class="formula" style="font-family:var(--font-display);font-size:22px;font-style:italic;color:var(--on-dark);">zⁿ = rⁿ·e<sup>inθ</sup></div>
+          <p style="margin-top:6px;">De Moivre</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: CTA -->
+    <section class="slide-coral">
+      <h1 style="font-size:48px;color:var(--on-dark);margin-bottom:16px;">
+        Pronto para explorar <br>o <em style="color:var(--on-dark);opacity:0.85;">plano complexo</em>?
+      </h1>
+      <p style="color:var(--on-dark);opacity:0.85;max-width:600px;margin:0 auto 24px;text-align:center;">
+        Os números complexos são uma porta de entrada para uma compreensão 
+        mais profunda da matemática, da física e da engenharia.
+      </p>
+      <div style="text-align:center;">
+        <span style="display:inline-block;background:var(--on-dark);color:var(--primary);font-size:16px;font-weight:500;padding:14px 28px;border-radius:8px;">
+          Fim — obrigado!
+        </span>
+      </div>
+      <div class="nav-hint" style="color:var(--on-dark);opacity:0.5;margin-top:48px;">Pressione Esc para visão geral dos slides</div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    controls: true,
+    controlsLayout: 'bottom-right',
+    controlsBackArrows: 'visible',
+    progress: true,
+    center: false,
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    width: 1200,
+    height: 800,
+    margin: 0.06,
+    responsive: true,
+  });
+</script>
+
+</body>
+</html>
